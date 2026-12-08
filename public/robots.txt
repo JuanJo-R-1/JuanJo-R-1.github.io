@@ -1,5 +1,0 @@
-User-agent: *
-Allow: /
-
-# copia vieja de mis notas, que no la indexen
-Disallow: /resources/backup/notas.txt
