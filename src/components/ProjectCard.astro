@@ -1,0 +1,28 @@
+---
+import { t, type Lang } from '../i18n/utils';
+interface Props {
+  lang: Lang;
+  data: { titulo: string; resumen: string; stack: string[]; miParte: string; imagen?: string };
+}
+const { lang, data } = Astro.props;
+---
+<article class="card">
+  <div class="card__img">
+    {data.imagen
+      ? <img src={`${import.meta.env.BASE_URL}${data.imagen}`} alt="" loading="lazy" />
+      : <span class="mono muted">[ captura ]</span>}
+  </div>
+  <div class="card__body">
+    <h3>{data.titulo}</h3>
+    <p class="muted">{data.resumen}</p>
+    <p><strong>{t(lang).sections.miParte}:</strong> {data.miParte}</p>
+    <div class="card__stack">{data.stack.map((s) => <span class="chip">{s}</span>)}</div>
+  </div>
+</article>
+<style>
+  .card { background: var(--bg-surface); border: 1px solid var(--border-subtle); border-radius: var(--radius); overflow: hidden; }
+  .card__img { aspect-ratio: 16 / 9; display: grid; place-items: center; background: var(--bg-elevated); }
+  .card__body { padding: 20px; }
+  .card h3 { font-family: var(--font-display); margin: 0 0 8px; }
+  .card__stack { display: flex; flex-wrap: wrap; gap: 8px; margin-top: 12px; }
+</style>

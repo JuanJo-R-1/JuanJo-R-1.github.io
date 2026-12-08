@@ -1,0 +1,13 @@
+/* TEAM */
+Developer: Juan Jose Rivero
+From: Colombia
+
+/* SITE */
+Language: Espanol / English
+Components: Astro, Vue
+Software: Figma, Blender, Visual Studio Code
+
+/* NOTE */
+Este sitio se hizo a mano, con curiosidad y con mucho cafe.
+Si llegaste hasta aqui, estas mas cerca de lo que crees.
+Los humanos tambien dejamos archivos; algunos solo se escuchan.

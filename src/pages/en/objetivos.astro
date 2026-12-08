@@ -1,0 +1,9 @@
+---
+import BaseLayout from '../../layouts/BaseLayout.astro';
+import View from '../../components/views/ObjetivosView.astro';
+import { t } from '../../i18n/utils';
+const lang = 'en';
+---
+<BaseLayout lang={lang} slug="objetivos" title={t(lang).nav.objetivos}>
+  <View lang={lang} />
+</BaseLayout>

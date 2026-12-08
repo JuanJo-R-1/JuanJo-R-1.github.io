@@ -1,0 +1,76 @@
+---
+import { t, path, type Lang } from '../i18n/utils';
+interface Props { lang: Lang; current: string; }
+const { lang, current } = Astro.props;
+const n = t(lang).nav;
+const pages = [
+  { slug: '', label: n.inicio },
+  { slug: 'proyectos', label: n.proyectos },
+  { slug: 'sobre-mi', label: n.sobre },
+  { slug: 'bitacora', label: n.bitacora },
+  { slug: 'objetivos', label: n.objetivos },
+  { slug: 'puzzle', label: n.puzzle },
+];
+---
+<nav class="jtab" aria-label="Menú">
+  <a class="jtab__j" href={path(lang)} aria-label={n.inicio} aria-expanded="false">J</a>
+  <ul class="jtab__tabs">
+    {pages.map((p, i) => (
+      <li style={`--i:${i}`}>
+        <a href={path(lang, p.slug)} data-j={i + 1} aria-current={p.slug === current ? 'page' : undefined}>
+          <span class="mono">{i + 1}</span>{p.label}
+        </a>
+      </li>
+    ))}
+  </ul>
+</nav>
+
+<script>
+  const jtab = document.querySelector<HTMLElement>('.jtab')!;
+  const jBtn = jtab.querySelector<HTMLAnchorElement>('.jtab__j')!;
+  jBtn.addEventListener('click', (ev) => {
+    if (!matchMedia('(hover: none)').matches || jtab.classList.contains('is-open')) return;
+    ev.preventDefault();
+    jtab.classList.add('is-open');
+    jBtn.setAttribute('aria-expanded', 'true');
+  });
+  document.addEventListener('click', (ev) => {
+    if (!jtab.contains(ev.target as Node)) { jtab.classList.remove('is-open'); jBtn.setAttribute('aria-expanded', 'false'); }
+  });
+  document.querySelectorAll<HTMLAnchorElement>('.jtab [data-j]').forEach((a) =>
+    a.addEventListener('click', () => {
+      let seq: number[] = [];
+      try { seq = JSON.parse(sessionStorage.getItem('jseq') || '[]'); } catch {}
+      seq = [...seq, Number(a.dataset.j)].slice(-5);
+      try { sessionStorage.setItem('jseq', JSON.stringify(seq)); } catch {}
+    }));
+</script>
+
+<style>
+  .jtab { position: fixed; left: 0; top: 50%; transform: translateY(-50%); z-index: 50; }
+  .jtab__j { position: relative; z-index: 2;
+    display: grid; place-items: center; width: 72px; height: 56px;
+    border-radius: 0 28px 28px 0; background: var(--bg-elevated);
+    border: 1px solid var(--border-strong); border-left: 0;
+    font-family: var(--font-display); font-weight: 700; font-size: 24px;
+    color: var(--text-primary); text-decoration: none; transition: color .2s, border-color .2s;
+  }
+  .jtab__tabs { list-style: none; margin: 0; padding: 0; position: absolute; left: 0; top: 50%; transform: translateY(-50%); pointer-events: none; }
+  .jtab__tabs li { opacity: 0; transform: translateX(-24px); transition: opacity .25s, transform .25s; transition-delay: calc(var(--i) * 40ms); }
+  .jtab__tabs a {
+    display: flex; gap: 12px; align-items: center; margin: 6px 0; padding: 10px 20px 10px 88px;
+    border-radius: 0 28px 28px 0; background: var(--bg-surface); border: 1px solid var(--border-strong); border-left: 0;
+    color: var(--text-primary); text-decoration: none; white-space: nowrap;
+  }
+  .jtab__tabs a[aria-current='page'] { color: var(--accent-red); border-color: var(--accent-red); }
+  .jtab:hover .jtab__j, .jtab:focus-within .jtab__j, .jtab.is-open .jtab__j { color: var(--accent-red); border-color: var(--accent-red); }
+  .jtab:hover .jtab__tabs, .jtab:focus-within .jtab__tabs, .jtab.is-open .jtab__tabs { pointer-events: auto; }
+  .jtab:hover li, .jtab:focus-within li, .jtab.is-open li { opacity: 1; transform: none; }
+  @media (max-width: 760px) {
+    .jtab { top: auto; left: 12px; bottom: 16px; transform: none; }
+    .jtab__j { width: 48px; height: 48px; border-radius: 50%; border-left: 1px solid var(--border-strong);
+      font-size: 20px; box-shadow: 0 6px 18px rgb(0 0 0 / .35); }
+    .jtab__tabs { left: 0; }
+    .jtab__tabs { top: auto; bottom: 0; transform: none; }
+  }
+</style>

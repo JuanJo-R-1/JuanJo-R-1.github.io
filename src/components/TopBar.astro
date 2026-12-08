@@ -1,0 +1,40 @@
+---
+import { t, path, type Lang } from '../i18n/utils';
+import { site } from '../data/site';
+interface Props { lang: Lang; slug: string; title: string; }
+const { lang, slug, title } = Astro.props;
+const tx = t(lang);
+const other: Lang = lang === 'es' ? 'en' : 'es';
+---
+<header class="topbar">
+  <span class="mono muted crumb">juanjo.dev / {title.toLowerCase()}</span>
+  <div class="topbar__right">
+    <span class="mono status" data-on={site.disponible}>
+      <i aria-hidden="true"></i>{site.disponible ? tx.status.disponible : tx.status.noDisponible}
+    </span>
+    <a class="mono" href={path(other, slug)} aria-label={tx.lang.switchLabel}>{tx.lang.switch}</a>
+    <button class="mono theme-btn" type="button" data-theme-toggle aria-label={tx.theme.toggle}>◐</button>
+  </div>
+</header>
+
+<script>
+  const toggle = () => {
+    const root = document.documentElement;
+    const next = root.dataset.theme === 'light' ? 'dark' : 'light';
+    root.dataset.theme = next;
+    try { localStorage.setItem('theme', next); } catch {}
+  };
+  document.querySelector('[data-theme-toggle]')?.addEventListener('click', toggle);
+  window.addEventListener('toggle-theme', toggle);
+</script>
+
+<style>
+  .topbar { display: flex; justify-content: space-between; align-items: center; padding: 24px 0; }
+  .topbar__right { display: flex; gap: 20px; align-items: center; }
+  .topbar a { text-decoration: none; color: var(--text-secondary); }
+  .status { display: inline-flex; align-items: center; gap: 8px; color: var(--text-secondary); }
+  .status i { width: 8px; height: 8px; border-radius: 50%; background: var(--text-muted); }
+  .status[data-on='true'] i { background: var(--term-success); }
+  @media (max-width: 760px) { .crumb { display: none; } .topbar { justify-content: flex-end; } }
+  .theme-btn { background: none; border: 0; color: var(--text-secondary); cursor: pointer; font-size: 16px; }
+</style>
